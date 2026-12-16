@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOpsHub | CI/CD Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">D</span>
+                <h2>DevOpsHub</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="#overview" class="nav-link active">▦ Overview</a>
+                <a href="#analytics" class="nav-link">◷ Live Analytics</a>
+                <a href="#pipeline" class="nav-link">⇄ Pipeline</a>
+                <a href="#history" class="nav-link">▤ Build History</a>
+                <a href="#technologies" class="nav-link">⚙ Technologies</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Monitoring System Active
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your CI/CD infrastructure in real time.</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="live-indicator">● LIVE</span>
+                    <span id="last-updated">Waiting for data...</span>
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section id="overview">
+                <div class="section-heading">
+                    <h2>System Overview</h2>
+                    <p>Application and infrastructure health</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Application Status</p>
+                        <h2 id="app-status">Checking...</h2>
+                        <span>DevOpsHub service</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>CPU Usage</p>
+                        <h2 id="cpu-usage">--</h2>
+                        <span>Node.js process</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Memory Usage</p>
+                        <h2 id="memory-usage">--</h2>
+                        <span>Resident memory</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total HTTP Requests</p>
+                        <h2 id="request-count">--</h2>
+                        <span>Application requests</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics">
+                <div class="section-heading">
+                    <h2>Live Analytics</h2>
+                    <p>Application performance metrics</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel">
+                        <h3>Request Activity</h3>
+                        <p>HTTP requests received by the application</p>
+                        <div id="request-chart" class="chart-placeholder">
+                            Waiting for metrics...
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>System Performance</h3>
+                        <p>Node.js process memory usage</p>
+                        <div id="memory-chart" class="chart-placeholder">
+                            Waiting for metrics...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pipeline -->
+            <section id="pipeline">
+                <div class="section-heading">
+                    <h2>CI/CD Pipeline</h2>
+                    <p>Automated software delivery workflow</p>
+                </div>
+
+                <div class="pipeline-panel">
+                    <div class="pipeline-stage"> 
+                        <span>01</span>
+                        <strong>Checkout</strong>
+                        <small>Git Source Code</small>
+                    </div>
+
+                    <div class="pipeline-arrow">→</div>
+
+                    <div class="pipeline-stage">
+                        <span>02</span>
+                        <strong>Build</strong>
+                        <small>Install Dependencies</small>
+                    </div>
+
+                    <div class="pipeline-arrow">→</div>
+
+                    <div class="pipeline-stage">
+                        <span>03</span>
+                        <strong>Test</strong>
+                        <small>Run Tests</small>
+                    </div>
+
+                    <div class="pipeline-arrow">→</div>
+
+                    <div class="pipeline-stage">
+                        <span>04</span>
+                        <strong>Docker Build</strong>
+                        <small>Create Image</small>
+                    </div>
+
+                    <div class="pipeline-arrow">→</div>
+
+                    <div class="pipeline-stage">
+                        <span>05</span>
+                        <strong>Deploy</strong>
+                        <small>Release Application</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Build History -->
+            <section id="history">
+                <div class="section-heading">
+                    <h2>Build History</h2>
+                    <p>Recent application activity</p>
+                </div>
+
+                <div class="panel">
+                    <div id="build-history">
+                        No build records available yet.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technologies -->
+            <section id="technologies">
+                <div class="section-heading">
+                    <h2>Technologies</h2>
+                    <p>Tools powering DevOpsHub</p>
+                </div>
+
+                <div class="technology-grid">
+                    <div class="technology-card">Node.js</div>
+                    <div class="technology-card">Express.js</div>
+                    <div class="technology-card">Docker</div>
+                    <div class="technology-card">Prometheus</div>
+                    <div class="technology-card">Jenkins</div>
+                    <div class="technology-card">Git & GitHub</div>
+                </div>
+            </section>
+
+            <footer>
+                DevOpsHub · Automated Version Control and CI/CD Monitoring System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
