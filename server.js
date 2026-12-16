@@ -1,6 +1,7 @@
 
 const express = require("express");
 const client = require("prom-client");
+const JENKINS_URL = "http://jenkins:8080";
 
 const app = express();
 const PORT = 3000;
@@ -148,7 +149,44 @@ app.get("/api/dashboard", async (req, res) => {
 });
 
 
-// Start the server
+
+app.get("/api/build-history", async (req, res) => {
+  try {
+    const username = process.env.JENKINS_USER;
+    const token = process.env.JENKINS_TOKEN;
+
+    if (!username || !token) {
+      return res.status(500).json({
+        error: "Jenkins credentials are not configured"
+      });
+    }
+
+    const auth = Buffer.from(`${username}:${token}`).toString("base64");
+
+    const response = await fetch(
+      `${process.env.JENKINS_URL}/job/DevOpsHub-Pipeline/api/json?tree=builds[number,result,timestamp,duration,url]`,
+      {
+        headers: {
+          Authorization: `Basic ${auth}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`Jenkins returned status ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    res.json(data.builds || []);
+  } catch (error) {
+    console.error("Jenkins API error:", error.message);
+    res.status(502).json({
+      error: "Unable to retrieve Jenkins build history"
+    });
+  }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log("--------------------------------");
   console.log("       DevOpsHub Started");

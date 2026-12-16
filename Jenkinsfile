@@ -37,21 +37,32 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                sh '''
-                    docker rm -f devops-app || true
+        
+stage('Deploy') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'jenkins-api',
+            usernameVariable: 'JENKINS_USER',
+            passwordVariable: 'JENKINS_TOKEN'
+        )]) {
+            sh '''
+                docker rm -f devops-app || true
 
-                    docker run -d \
-                      --name devops-app \
-                      --network devops-network \
-                      -p 3001:3000 \
-                      --restart unless-stopped \
-                      devopshub-app:latest
-                '''
-                echo 'DevOpsHub deployed successfully!'
-            }
+                docker run -d \
+                  --name devops-app \
+                  --network devops-network \
+                  -p 3001:3000 \
+                  --restart unless-stopped \
+                  -e JENKINS_URL=http://jenkins:8080 \
+                  -e JENKINS_USER="$JENKINS_USER" \
+                  -e JENKINS_TOKEN="$JENKINS_TOKEN" \
+                  devopshub-app:latest
+            '''
         }
+        echo 'DevOpsHub deployed successfully!'
+    }
+}
+
     }
 
     post {
