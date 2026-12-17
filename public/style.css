@@ -324,3 +324,28 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Live Analytics Charts */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.analytics-grid .panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chart-container {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}

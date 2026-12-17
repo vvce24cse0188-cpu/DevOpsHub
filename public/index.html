@@ -87,30 +87,32 @@
             </section>
 
             <!-- Analytics -->
-            <section id="analytics">
-                <div class="section-heading">
-                    <h2>Live Analytics</h2>
-                    <p>Application performance metrics</p>
-                </div>
+            
+<section id="analytics">
+    <div class="section-heading">
+        <h2>Live Analytics</h2>
+        <p>Application performance metrics</p>
+    </div>
 
-                <div class="analytics-grid">
-                    <div class="panel">
-                        <h3>Request Activity</h3>
-                        <p>HTTP requests received by the application</p>
-                        <div id="request-chart" class="chart-placeholder">
-                            Waiting for metrics...
-                        </div>
-                    </div>
+    <div class="analytics-grid">
+        <div class="panel">
+            <h3>Request Activity</h3>
+            <p>HTTP requests received by the application</p>
+            <div class="chart-container">
+                <canvas id="request-chart"></canvas>
+            </div>
+        </div>
 
-                    <div class="panel">
-                        <h3>System Performance</h3>
-                        <p>Node.js process memory usage</p>
-                        <div id="memory-chart" class="chart-placeholder">
-                            Waiting for metrics...
-                        </div>
-                    </div>
-                </div>
-            </section>
+        <div class="panel">
+            <h3>System Performance</h3>
+            <p>Node.js process memory usage</p>
+            <div class="chart-container">
+                <canvas id="memory-chart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
 
             <!-- Pipeline -->
             <section id="pipeline">
