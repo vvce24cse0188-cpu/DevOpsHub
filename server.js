@@ -107,7 +107,59 @@ async function getPrometheusMetric(query) {
     return metric ? Number(metric.value[1]) : null;
 }
 
-// Dashboard API
+
+async function getPrometheusRange(query) {
+  const end = Math.floor(Date.now() / 1000);
+  const start = end - 900;
+
+  const url = new URL("/api/v1/query_range", PROMETHEUS_URL);
+  url.searchParams.set("query", query);
+  url.searchParams.set("start", start);
+  url.searchParams.set("end", end);
+  url.searchParams.set("step", "15");
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Prometheus range query failed");
+  }
+
+  const result = await response.json();
+
+  if (result.status !== "success") {
+    throw new Error("Invalid Prometheus range response");
+  }
+
+  const metric = result.data.result[0];
+
+  return metric
+    ? metric.values.map(([timestamp, value]) => ({
+        time: timestamp,
+        value: Number(value)
+      }))
+    : [];
+}
+
+app.get("/api/analytics", async (req, res) => {
+  try {
+    const [requests, memory] = await Promise.all([
+      getPrometheusRange(
+        'sum(rate(devopshub_http_requests_total[1m]))'
+      ),
+      getPrometheusRange(
+        'devopshub_process_resident_memory_bytes'
+      )
+    ]);
+
+    res.json({ requests, memory });
+  } catch (error) {
+    console.error("Analytics API error:", error.message);
+    res.status(502).json({
+      error: "Unable to retrieve analytics data"
+    });
+  }
+});
+
 app.get("/api/dashboard", async (req, res) => {
     try {
         const [
